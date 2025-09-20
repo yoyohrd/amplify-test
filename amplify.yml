@@ -1,0 +1,12 @@
+version: 1
+frontend:
+  phases:
+    build:
+      commands:
+        - pip install -r requirements.txt
+  artifacts:
+    baseDirectory: /
+    files:
+      - '**/*'
+  start:
+    command: gunicorn --bind 0.0.0.0:8080 app:app
